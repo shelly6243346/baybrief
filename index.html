@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BayBrief — The inspection a customer can trust</title>
+  <meta name="description" content="BayBrief turns a technician's shorthand into a plain-English inspection, a line-item estimate, and a phone approval. Declined work comes back as a draft text a person reviews first.">
+  <meta name="theme-color" content="#1b2430">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B2430'/%3E%3Cpath d='M6 13.5 16 7l10 6.5' fill='none' stroke='%23C4622D' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 14.2h16V24a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z' fill='%23F3EFE7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/marketing.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <noscript><p class="noscript">JavaScript is off. You can still read this page. The waitlist and the demo app need JavaScript, and they still do not contact a server.</p></noscript>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="BayBrief home">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1B2430"/>
+          <path d="M6.2 13.6 16 7.2l9.8 6.4" fill="none" stroke="#C4622D" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M8 14.2h16V24a1.4 1.4 0 0 1-1.4 1.4H9.4A1.4 1.4 0 0 1 8 24z" fill="#F3EFE7"/>
+          <path d="M11.2 18.2h6.2M11.2 21h4.2" stroke="#1B2430" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="21.6" cy="20.6" r="1.35" fill="#1F6A64"/>
+        </svg>
+        <span class="brand-name">Bay<span>Brief</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="#problem">Problem</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="app/index.html">Open the demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">For independent shops · 1 to 10 bays</p>
+        <h1>The note says “LF pad 3mm.” The customer hears a <em>reason to say yes.</em></h1>
+        <p class="lede">BayBrief is a service-advisor desk. Paste the technician’s shorthand, and it drafts a plain-English inspection with red, yellow, and green priorities plus a parts-and-labor estimate. The customer approves or declines each line on their phone. What they decline sits on a win-back board, with a draft text at 7, 30, and 90 days that a person reviews before anything goes out.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="app/index.html">Open the live demo</a>
+          <a class="btn btn-secondary" href="#how">See how it works</a>
+        </div>
+        <p class="fine">Simulated demo. The writing is a rulebook in your browser, not a live model, and nothing is sent to a customer. Sample shop: Maple Street Auto. Prices on this page are examples.</p>
+      </div>
+      <div class="hero-stage">
+        <article class="ticket" aria-label="Sample inspection for a fictional customer">
+          <header>
+            <div>
+              <p class="eyebrow" style="margin-bottom:0.25rem">Sample inspection</p>
+              <h2>2018 Honda CR-V</h2>
+              <p class="who">Jordan Hale · 94,210 mi · fictional</p>
+            </div>
+            <span class="ro-num">RO-1842</span>
+          </header>
+          <ol>
+            <li>
+              <span class="prio prio-yellow"><span class="prio-dot" aria-hidden="true"></span>Soon</span>
+              <div>
+                <strong>Left front brake pads</strong>
+                <p>Worn to 3 mm (new is ~10 mm). Recommend replacing soon.</p>
+              </div>
+              <span class="price">$334</span>
+            </li>
+            <li>
+              <span class="prio prio-yellow"><span class="prio-dot" aria-hidden="true"></span>Soon</span>
+              <div>
+                <strong>Left front rotor</strong>
+                <p>Scored. Resurface or replace it with the pads.</p>
+              </div>
+              <span class="price">$158</span>
+            </li>
+            <li>
+              <span class="prio prio-yellow"><span class="prio-dot" aria-hidden="true"></span>Soon</span>
+              <div>
+                <strong>Cabin air filter</strong>
+                <p>Dirty. Airflow from the vents is already weak.</p>
+              </div>
+              <span class="price">$80.50</span>
+            </li>
+          </ol>
+          <footer>
+            <span>Sample quote · $155/hr · tax 0%</span>
+            <strong>$572.50</strong>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The problem</p>
+          <h2>The advisor is the translator, and the phone never stops.</h2>
+          <p>Technicians write for the next person under the car. Customers decide from a voicemail. The work they decline rarely gets a second, honest ask.</p>
+        </div>
+        <div class="problem-grid">
+          <div class="tech-pad">
+            <p class="label">Tech pad · what actually gets written</p>
+            <pre>LF pad 3mm, rotor scored, cab filter dirty</pre>
+            <p class="arrow-note">Same visit, rewritten for the person paying the bill:</p>
+            <div class="translate">
+              <article>
+                <span class="prio prio-yellow"><span class="prio-dot" aria-hidden="true"></span>Soon</span>
+                <div>
+                  <strong>Left front brake pads</strong>
+                  <p>Left front brake pads are worn to 3 mm (new is ~10 mm). Recommend replacing soon.</p>
+                </div>
+              </article>
+              <article>
+                <span class="prio prio-yellow"><span class="prio-dot" aria-hidden="true"></span>Soon</span>
+                <div>
+                  <strong>Rotor</strong>
+                  <p>The left front brake rotor is scored. Recommend resurfacing or replacement with the pads.</p>
+                </div>
+              </article>
+              <article>
+                <span class="prio prio-yellow"><span class="prio-dot" aria-hidden="true"></span>Soon</span>
+                <div>
+                  <strong>Cabin filter</strong>
+                  <p>The cabin air filter is dirty. Recommend replacing it so the vents can move air.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Three leaks in one visit</h3>
+            <ol>
+              <li>A parts-and-labor estimate can take 20–30 minutes while the advisor is also answering the phone.</li>
+              <li>A vague call (“you need brakes”) is easy to decline. The customer never saw the measurement.</li>
+              <li>Declined and deferred repairs are written on the RO and then forgotten. Nobody follows up at 7, 30, or 90 days.</li>
+            </ol>
+            <p style="margin-top:1rem;color:var(--ink-soft)">BayBrief is the desk between those three moments: a clear inspection, a line the customer can approve, and a follow-up a human still has to send.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">What the desk does</p>
+          <h2>One repair order, from the pad to the follow-up.</h2>
+        </div>
+        <div class="feature-list">
+          <article class="feature">
+            <div class="feature-copy">
+              <p class="kicker">Inspection</p>
+              <h3>Shorthand in. A customer sentence out.</h3>
+              <p>Positions (LF, RF, LR, RR), measurements (3 mm, 3/32), and shop words (scored, dirty, leak) become a priority and a sentence you can edit. In this demo the translator is a simulator running on your computer. It is labeled as such inside the app.</p>
+            </div>
+            <div class="mini-lines" aria-hidden="true">
+              <div><strong>Now · battery 12.1v</strong><span>Weak enough to strand the car. Recommend replacement.</span></div>
+              <div><strong>Soon · cab filter dirty</strong><span>Dust is getting past the filter. Small job, clear reason.</span></div>
+              <div><strong>Good · rear pads 8 mm</strong><span>Healthy. Left off the estimate.</span></div>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-copy">
+              <p class="kicker">Estimate</p>
+              <h3>Your labor rate, line by line.</h3>
+              <p>Each recommendation carries parts and labor hours. The shop’s rate and tax live in settings, so the total is the number you would actually say at the counter. Green items stay on the inspection and off the bill.</p>
+            </div>
+            <div class="mini-lines" aria-hidden="true">
+              <div><strong>Pads · axle set</strong><span>$148 parts · 1.2 hr labor</span></div>
+              <div><strong>Rotor</strong><span>$96 parts · 0.4 hr labor</span></div>
+              <div><strong>Cabin filter</strong><span>$34 parts · 0.3 hr labor</span></div>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-copy">
+              <p class="kicker">Approval</p>
+              <h3>A phone page, not a game of telephone.</h3>
+              <p>The customer sees the sentence, the priority, and the price, then approves or declines that line. The repair order updates. You can undo a choice. The preview in the demo is the real interaction — it writes into this browser, and it does not text anyone.</p>
+            </div>
+            <div class="mini-phone" aria-hidden="true">
+              <div class="screen">
+                <span class="prio prio-yellow"><span class="prio-dot"></span>Soon</span>
+                <strong style="display:block;margin-top:0.4rem">Left front brake pads</strong>
+                <p style="color:var(--ink-soft);font-size:0.88rem">Worn to 3 mm. Recommend replacing soon.</p>
+                <p style="font-weight:700">$334.00</p>
+                <div class="choice-row">
+                  <span class="choice yes">Approve</span>
+                  <span class="choice no">Decline</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-copy">
+              <p class="kicker">Win-back</p>
+              <h3>Declined work gets a date, not a drawer.</h3>
+              <p>Every decline lands in a 7-day, 30-day, and 90-day bucket. BayBrief drafts the text in the shop’s voice. You mark it reviewed or copy it. Nothing sends. That last part is the product, not a missing button.</p>
+            </div>
+            <div class="mini-board" aria-hidden="true">
+              <div><strong>7-day · Due</strong><span>Elena · right rear tire puncture</span></div>
+              <div><strong>30-day · Scheduled</strong><span>Priya · rear tires at 4/32</span></div>
+              <div><strong>90-day · Due</strong><span>Andre · rear pads at 4 mm</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2>Four steps. A person still owns the send button.</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="num">01</span>
+            <h3>The note lands</h3>
+            <p>Open a repair order and paste what the tech wrote, photos included as labeled samples in this demo.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3>The inspection is drafted</h3>
+            <p>Priorities, customer language, and a parts-and-labor quote appear. Edit any line before it leaves the shop.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3>The customer decides</h3>
+            <p>Each line can be approved or declined. The repair order status follows the choices.</p>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <h3>The decline comes back</h3>
+            <p>Draft texts wait at 7, 30, and 90 days. Mark reviewed, or copy. The demo never sends a message.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Pricing</p>
+          <h2>Example prices, not an offer.</h2>
+          <p>These tiers show how a shop desk like this could be packaged. BayBrief is a prototype. Nothing here is for sale, and no payment is accepted.</p>
+        </div>
+        <p class="price-note"><strong>Hypothetical.</strong> Every dollar figure on this page is an example for the prototype. It is not a quote, a contract, or a live plan.</p>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <p class="tier">Starter</p>
+            <h3>One advisor</h3>
+            <p class="example-tag">Example price</p>
+            <p class="amount">$89 <span>/ month</span></p>
+            <ul>
+              <li>1 location</li>
+              <li>2 people</li>
+              <li>Inspections and estimates</li>
+              <li>Your labor rate and tax</li>
+            </ul>
+            <a class="btn btn-secondary" href="#waitlist">Join the waitlist</a>
+          </article>
+          <article class="price-card is-featured">
+            <p class="most">Most shops</p>
+            <p class="tier">Shop</p>
+            <h3>The full desk</h3>
+            <p class="example-tag">Example price</p>
+            <p class="amount">$189 <span>/ month</span></p>
+            <ul>
+              <li>Up to 10 bays</li>
+              <li>5 people</li>
+              <li>Customer approval pages</li>
+              <li>Win-back drafts in your voice</li>
+            </ul>
+            <a class="btn btn-primary" href="app/index.html">Try it in the demo</a>
+          </article>
+          <article class="price-card">
+            <p class="tier">Group</p>
+            <h3>A few locations</h3>
+            <p class="example-tag">Example price</p>
+            <p class="amount">$429 <span>/ month</span></p>
+            <ul>
+              <li>3 locations</li>
+              <li>Shared win-back board</li>
+              <li>A manager view across shops</li>
+              <li>Help getting the first shop live</li>
+            </ul>
+            <a class="btn btn-secondary" href="#waitlist">Join the waitlist</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2>Straight answers about this demo.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is the writing actually AI?</summary>
+            <p>Not in this prototype. The inspection builder matches shop shorthand — LF, 3 mm, scored, dirty, 12.1v — and fills a template. It does not call a model, and it does not need an API key. The app says “simulated demo” on the builder so that stays obvious.</p>
+          </details>
+          <details>
+            <summary>Will it text my customers by itself?</summary>
+            <p>No. Win-back drafts can be marked reviewed or copied. There is no send button, on purpose. A real version of this product would keep a person in front of every message.</p>
+          </details>
+          <details>
+            <summary>Who is it for?</summary>
+            <p>Independent auto repair shops with about 1 to 10 bays, where one service advisor is writing estimates between phone calls. Dealership service lanes are a different sale. The sample shop, Maple Street Auto in Portland, and every customer in the demo are fictional.</p>
+          </details>
+          <details>
+            <summary>What happens when I join the waitlist?</summary>
+            <p>Your name, shop, email, and bay count are stored in this browser’s local storage. They are not uploaded. You will see a confirmation on the page, and you can submit another. Resetting demo data inside the app does not erase waitlist signups.</p>
+          </details>
+          <details>
+            <summary>Can I change the labor rate, tax, and the voice of the texts?</summary>
+            <p>Yes. Settings hold the shop name, labor rate, tax rate, and a message tone: neighborly, straight, or formal. Quotes and drafts update from those settings. The sample shop is in Portland, so the starting tax rate is 0%.</p>
+          </details>
+          <details>
+            <summary>How is this different from a declined-work reminder?</summary>
+            <p>Reminders already exist. The hard part is the step before them: turning a technician’s note into an estimate the customer trusts enough to approve. BayBrief keeps that step and the 7/30/90 follow-up in one desk, and it still asks a human to review the text.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="waitlist" style="padding-top:0">
+      <div class="wrap">
+        <div class="waitlist">
+          <div class="copy">
+            <p class="kicker">Waitlist</p>
+            <h2>Tell us about the shop.</h2>
+            <p>Built for the advisor who rewrites brake notes between phone calls. Leave a name and the size of the shop. This form stays on your computer.</p>
+            <p id="waitlist-count" class="form-hint" style="color:#d9d3c8"></p>
+          </div>
+          <div class="waitlist-card">
+            <form id="waitlist-form" novalidate>
+              <div class="form-grid">
+                <label class="field" for="waitlist-name">Your name
+                  <input id="waitlist-name" name="name" autocomplete="name" required aria-describedby="waitlist-name-error">
+                  <span class="err" id="waitlist-name-error"></span>
+                </label>
+                <label class="field" for="waitlist-shop">Shop name
+                  <input id="waitlist-shop" name="shop" autocomplete="organization" required aria-describedby="waitlist-shop-error">
+                  <span class="err" id="waitlist-shop-error"></span>
+                </label>
+                <label class="field wide" for="waitlist-email">Email
+                  <input id="waitlist-email" name="email" type="email" autocomplete="email" required aria-describedby="waitlist-email-error">
+                  <span class="err" id="waitlist-email-error"></span>
+                </label>
+                <label class="field wide" for="waitlist-bays">Number of bays
+                  <input id="waitlist-bays" name="bays" type="number" min="1" max="99" step="1" inputmode="numeric" required aria-describedby="waitlist-bays-error">
+                  <span class="err" id="waitlist-bays-error"></span>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Join the waitlist</button>
+                <p class="form-hint">Aimed at shops with 1–10 bays. Saved in local storage on this browser.</p>
+              </div>
+            </form>
+            <div id="waitlist-success" hidden tabindex="-1">
+              <h3>You're on the list.</h3>
+              <p></p>
+              <button class="btn btn-secondary" id="waitlist-again" type="button">Submit another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="index.html">
+          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1B2430"/>
+            <path d="M6.2 13.6 16 7.2l9.8 6.4" fill="none" stroke="#C4622D" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M8 14.2h16V24a1.4 1.4 0 0 1-1.4 1.4H9.4A1.4 1.4 0 0 1 8 24z" fill="#F3EFE7"/>
+            <path d="M11.2 18.2h6.2M11.2 21h4.2" stroke="#1B2430" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="21.6" cy="20.6" r="1.35" fill="#1F6A64"/>
+          </svg>
+          <span class="brand-name">Bay<span>Brief</span></span>
+        </a>
+        <p>A simulated service-advisor desk for independent repair shops. Not a real shop, and not a billed product.</p>
+      </div>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="app/index.html">Demo app</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/marketing.js"></script>
+</body>
+</html>
