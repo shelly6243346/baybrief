@@ -173,7 +173,7 @@
       '<section class="quote-box" data-quote-for="' + esc(order.id) + '" aria-live="polite">' +
       "<h2>Estimate</h2>" +
       '<p class="quote-line"><span>Parts</span><strong data-q="parts">' + money(totals.parts) + "</strong></p>" +
-      '<p class="quote-line"><span>Labor at ' + esc(String(state.shop.laborRate)) + '/hr</span><strong data-q="labor">' + money(totals.labor) + "</strong></p>" +
+      '<p class="quote-line"><span>Labor at $' + esc(String(state.shop.laborRate)) + '/hr</span><strong data-q="labor">' + money(totals.labor) + "</strong></p>" +
       '<p class="quote-line"><span>Tax ' + esc(String(state.shop.taxRate)) + "%</span><strong data-q=\"tax\">" + money(totals.tax) + "</strong></p>" +
       '<p class="quote-total"><span>Customer total</span><strong data-q="total">' + money(totals.total) + "</strong></p>" +
       "<p>Declined lines and “Good” items are left off this total. " + totals.count + " line" + (totals.count === 1 ? "" : "s") + " on the quote.</p>" +
@@ -403,7 +403,7 @@
       '<div class="row-actions"><button class="btn btn-primary" type="button" data-action="generate" data-order="' + esc(order.id) + '">Generate inspection</button>' +
       '<button class="btn btn-secondary" type="button" data-action="load-sample" data-order="' + esc(order.id) + '">Load sample notes</button>' +
       '<button class="btn btn-secondary" type="button" data-action="add-line" data-order="' + esc(order.id) + '">Add a line</button></div>' +
-      (order.sentToCustomer ? '<p class="muted">Marked as with the customer. Approval choices update the repair order.</p>' : '<button class="btn btn-secondary" type="button" data-action="mark-sent" data-order="' + esc(order.id) + '">Mark as with the customer</button>') +
+      (order.sentToCustomer ? '<p class="muted">Marked as shown to the customer. Approval choices update the repair order. Nothing is sent.</p>' : '<button class="btn btn-secondary" type="button" data-action="mark-sent" data-order="' + esc(order.id) + '">Mark as shown to the customer</button>') +
       "</section></div>" +
       '<div class="stack">' + (lines || '<p class="card">No lines yet. Paste notes and generate, or add a line yourself.</p>') + quoteBox(order) +
       '<a class="btn btn-primary" href="#/approval/' + esc(order.id) + '">Preview customer approval</a>' +
@@ -462,7 +462,17 @@
       "<p class=\"muted\">" + esc(state.shop.address || "418 Maple Street, Portland, OR") + " · " + esc(state.shop.phone || "") + "</p>" +
       "</div></article>" +
       '<aside class="stack"><section class="card"><h2>' + esc(order.id) + "</h2><p>" + statusPill(engine.deriveStatus(order)) + "</p><p>Clicking Approve or Decline writes the choice onto the repair order. Click the same choice again to undo it.</p>" +
-      (order.sentToCustomer ? "<p>This order is marked as with the customer.</p>" : '<button class="btn btn-secondary" type="button" data-action="mark-sent" data-order="' + esc(order.id) + '">Mark as with the customer</button>') +
+      (function () {
+        var billable = engine.billable(order.lines);
+        var pending = billable.filter(function (line) { return !line.decision; }).length;
+        var progress = billable.length && pending && pending < billable.length
+          ? "<p>" + (billable.length - pending) + " of " + billable.length + " recommendations decided. " + pending + " still waiting.</p>"
+          : "";
+        var sent = order.sentToCustomer
+          ? "<p>Marked as shown to the customer. This demo still does not send anything.</p>"
+          : '<button class="btn btn-secondary" type="button" data-action="mark-sent" data-order="' + esc(order.id) + '">Mark as shown to the customer</button>';
+        return progress + sent;
+      })() +
       '<div class="row-actions"><a class="btn btn-secondary" href="#/order/' + esc(order.id) + '">Open the repair order</a><a class="btn btn-secondary" href="#/builder/' + esc(order.id) + '">Edit lines</a>' +
       (declinedCount ? '<a class="btn btn-primary" href="#/winback">See win-back drafts</a>' : "") +
       "</div></section>" + quoteBox(order) + "</aside></div></div>"
@@ -854,7 +864,7 @@
       order.sentToCustomer = true;
       persist();
       render();
-      toast(order.id + " is marked as with the customer. Nothing was sent.");
+      toast(order.id + " is marked as shown to the customer. Nothing was sent.");
     } else if (action === "decide" && order && line) {
       decide(order, line, button.getAttribute("data-decision"));
     } else if (action === "copy-draft" && order && line) {

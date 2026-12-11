@@ -52,6 +52,8 @@
   font-size: 0.95rem;
 }
 .nav-links a:hover { color: var(--ink); }
+.nav-links a.btn-primary,
+.nav-links a.btn-primary:hover { color: #fff; }
 .nav-links .btn { margin-left: 0.4rem; }
 
 .nav-toggle {

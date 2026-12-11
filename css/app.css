@@ -17,8 +17,14 @@ body.app-body { background: #ebe6dc; }
   height: 100vh;
   z-index: 30;
 }
-.sidebar .brand { color: #fff; padding: 0.2rem 0.45rem; }
+.sidebar .brand {
+  color: #fff;
+  padding: 0.2rem 0.45rem;
+  align-self: flex-start;
+  max-width: 100%;
+}
 .sidebar .brand:hover { color: #fff; }
+.sidebar .logo-mark { width: 32px; height: 32px; }
 .side-shop {
   margin: 0.85rem 0.5rem 0.9rem;
   padding-bottom: 0.85rem;
@@ -80,7 +86,7 @@ body.app-body { background: #ebe6dc; }
   align-items: center;
   gap: 0.7rem;
   padding: 0.8rem 1.15rem;
-  background: rgba(235, 230, 220, 0.94);
+  background: #ebe6dc;
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;

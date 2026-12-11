@@ -72,7 +72,7 @@
       if (!countLine) return;
       var count = readList().length;
       countLine.textContent = count
-        ? "This browser already has " + count + " demo signup" + (count === 1 ? "" : "s") + " saved locally."
+        ? "Saved on this browser: " + count + " demo signup" + (count === 1 ? "" : "s") + "."
         : "";
     }
     paintCount();
